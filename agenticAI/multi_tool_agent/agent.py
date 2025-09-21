@@ -1,11 +1,11 @@
 #AIzaSyAN1MNVQQbiouuiisPLNxgJZFcS_LHKMns  - API KEY
 
-import datetime
-from zoneinfo import ZoneInfo
-from google.adk.agents import Agent
+import datetime #works with dates and times
+from zoneinfo import ZoneInfo #to the correct time zone
+from google.adk.agents import Agent #imports agent from the google.adk
 #import google.generativeai as genai
 
-def get_weather(city: str) -> dict:
+def get_weather(city: str) -> dict: #defines a function that takes city (a string) and return a dictionry 
     """Retrieves the current weather report for a specified city.
 
     Args:
@@ -14,22 +14,22 @@ def get_weather(city: str) -> dict:
     Returns:
         dict: status and result or error msg.
     """
-    if city.lower() == "new york":
-        return {
+    if city.lower() == "new york": #convets the user input to lowercase and checks it its equals to newyork 
+        return { #if yes then the following is returned 
             "status": "success",
             "report": (
                 "The weather in New York is sunny with a temperature of 25 degrees"
                 " Celsius (77 degrees Fahrenheit)."
             ),
         }
-    else:
+    else: #if no then this is returned 
         return {
             "status": "error",
             "error_message": f"Weather information for '{city}' is not available.",
         }
 
 
-def get_current_time(city: str) -> dict:
+def get_current_time(city: str) -> dict: #works as same as get weather but for time 
     """Returns the current time in a specified city.
 
     Args:
@@ -49,10 +49,10 @@ def get_current_time(city: str) -> dict:
             ),
         }
 
-    tz = ZoneInfo(tz_identifier)
-    now = datetime.datetime.now(tz)
+    tz = ZoneInfo(tz_identifier)# loads timezone  info from system database 
+    now = datetime.datetime.now(tz) #gets current time in that
     report = (
-        f'The current time in {city} is {now.strftime("%Y-%m-%d %H:%M:%S %Z%z")}'
+        f'The current time in {city} is {now.strftime("%Y-%m-%d %H:%M:%S %Z%z")}'#formats the time in YYYY-MM-DD HH:MM:SS format with timezone name and offset.
     )
     return {"status": "success", "report": report}
 
